@@ -1,0 +1,3 @@
+jeg er en linje med tekst
+jeg er en annen linje med tekst
+jeg er enda en linje med tekst gitt..

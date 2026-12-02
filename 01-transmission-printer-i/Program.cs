@@ -7,11 +7,10 @@ class Program
     }
     static void PrintTransmission(string message)
     {
-        // TODO
+        System.Console.WriteLine($"[UNKNOWN] {message}");
     }
-
     static void PrintTransmission(string sender, string message)
     {
-        // TODO
+        System.Console.WriteLine($"[{sender}] {message}");
     }
 }

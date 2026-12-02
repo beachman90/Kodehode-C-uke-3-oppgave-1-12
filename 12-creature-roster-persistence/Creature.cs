@@ -11,6 +11,24 @@ public class Creature
         Energy = energy;
     }
 
-    // TODO: Det er valgfritt om konvertering/parsing legges her
-    // eller i egne metoder/klasser.
+    public string ToFileLine()
+    {
+        return $"{Name}|{Species}|{Energy}";
+    }
+
+    public static Creature? FromFileLine(string line)
+    {
+        string[] parts = line.Split('|');
+
+        if (parts.Length != 3)
+        {
+            return null;
+        }
+
+        if (int.TryParse(parts[2], out int energy))
+        {
+            return new Creature(parts[0], parts[1], energy);
+        }
+        return null;
+    }
 }

@@ -7,7 +7,27 @@ List<Creature> creatures = new List<Creature>
     new Creature("Senn", "Cloud Moth", 41)
 };
 
-// TODO: Konverter objektene til linjer og skriv dem til fil.
-// TODO: Les filen.
-// TODO: Rekonstruer gyldige Creature-objekter i en ny liste.
-// TODO: Skriv resultatet.
+List<string> lines = new();
+foreach (Creature creature in creatures)
+{
+    lines.Add(creature.ToFileLine());
+}
+
+File.WriteAllLines(path, lines);
+
+List<Creature> loaded = new();
+
+foreach (string line in File.ReadAllLines(path))
+{
+    Creature? creature = Creature.FromFileLine(line);
+    if (creature is null)
+    {
+        continue;
+    }
+    loaded.Add(creature);
+}
+
+foreach (Creature creature in loaded)
+{
+    System.Console.WriteLine($"{creature.Name} ({creature.Species}) - Energy: {creature.Energy}");
+}

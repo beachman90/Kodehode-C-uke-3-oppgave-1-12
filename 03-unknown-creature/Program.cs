@@ -1,6 +1,7 @@
-Creature first = new Creature();
-Creature second = new Creature();
-Creature third = new Creature();
+Creature first = new Creature("Haihund", "Shark dog", 100);
+Creature second = new Creature("Knut", "Wasp", 50);
+Creature third = new Creature("Svein", "Reindeer", 55);
 
-// TODO: Sett properties til ulike verdier.
-// TODO: Skriv verdiene for alle tre objektene.
+System.Console.WriteLine(first.ToString());
+System.Console.WriteLine(second.ToString());
+System.Console.WriteLine(third.ToString());

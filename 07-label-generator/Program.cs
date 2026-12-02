@@ -1,2 +1,2 @@
-LabelGenerator generator = new LabelGenerator();
+LabelGenerator generator = new();
 Console.WriteLine(generator.CreateLabel("  lunar sample  "));
